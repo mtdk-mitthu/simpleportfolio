@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mithu Kumar Das | Portfolio</title>
+    <style>
+        /* --- System-Wise Theme Variables (Light Mode Default) --- */
+        :root {
+            --os-bg: #f3f4f6;
+            --os-surface: #ffffff;
+            --os-inset: #f9fafb;
+            --os-text-primary: #111827;
+            --os-text-secondary: #4b5563;
+            --os-text-muted: #6b7280;
+            --os-accent: #0066cc;
+            --os-border: #e5e7eb;
+            --os-tag-bg: #f3f4f6;
+            --os-tag-border: #d1d5db;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --modal-overlay: rgba(0, 0, 0, 0.4);
+            
+            /* Button Variables (Black in Light Mode) */
+            --btn-bg: #000000;
+            --btn-text: #ffffff;
+            --btn-hover: #333333;
+        }
+
+        /* --- System-Wise Theme Variables (Dark Mode) --- */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --os-bg: #0f1115;
+                --os-surface: #1c1e24;
+                --os-inset: #141519;
+                --os-text-primary: #f3f4f6;
+                --os-text-secondary: #9ca3af;
+                --os-text-muted: #6b7280;
+                --os-accent: #3b82f6; 
+                --os-border: #2d3139;
+                --os-tag-bg: #2d3139;
+                --os-tag-border: #4b5563;
+                --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+                --modal-overlay: rgba(0, 0, 0, 0.7);
+
+                /* Button Variables (White in Dark Mode for visibility) */
+                --btn-bg: #ffffff;
+                --btn-text: #000000;
+                --btn-hover: #e5e7eb;
+            }
+        }
+
+        /* --- Global Reset & Native OS Typography --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--os-bg);
+            color: var(--os-text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(var(--os-surface), 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--os-border);
+            z-index: 1000;
+            padding: 15px 5%;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--os-text-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--os-text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--os-accent);
+        }
+
+        /* --- Layout & Sections --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        section {
+            padding: 100px 0 40px; /* Offset for fixed nav */
+        }
+
+        h2.section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--os-text-primary);
+            border-bottom: 2px solid var(--os-border);
+            padding-bottom: 10px;
+        }
+
+        /* --- OS Panel Styling --- */
+        .os-panel {
+            background: var(--os-surface);
+            border: 1px solid var(--os-border);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        /* --- Typography Elements --- */
+        h3 { font-size: 1.1rem; font-weight: 600; color: var(--os-text-primary); margin-bottom: 5px; }
+        p { color: var(--os-text-secondary); font-size: 0.95rem; margin-bottom: 12px; }
+        ul { list-style: none; margin-top: 10px; }
+        li { color: var(--os-text-secondary); font-size: 0.9rem; margin-bottom: 8px; padding-left: 14px; position: relative; }
+        li::before { content: "•"; position: absolute; left: 0; color: var(--os-accent); font-weight: bold; }
+        
+        .accent-text { color: var(--os-accent); font-weight: 500; }
+        .meta-text { font-size: 0.85rem; color: var(--os-text-muted); display: block; margin-bottom: 15px; }
+
+        /* --- Buttons --- */
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--btn-bg);
+            color: var(--btn-text) !important;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover { 
+            background-color: var(--btn-hover); 
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+
+        /* --- Grids --- */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+
+        /* --- Tags --- */
+        .tag-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+        .tag {
+            background-color: var(--os-tag-bg);
+            color: var(--os-text-primary);
+            border: 1px solid var(--os-tag-border);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* --- Cards (Projects) --- */
+        .card {
+            background: var(--os-inset);
+            border: 1px solid var(--os-border);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        /* Project Images */
+        .project-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            border: 1px solid var(--os-border);
+        }
+
+        .card h3 { display: flex; align-items: center; gap: 10px; }
+        .card .tag-container { margin-top: auto; padding-top: 15px; }
+        
+        /* --- Blog Slider Elements --- */
+        .blog-slider-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .blog-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            gap: 20px;
+            border-radius: 8px;
+            scrollbar-width: none; /* Hide scrollbar Firefox */
+        }
+        .blog-slider::-webkit-scrollbar { display: none; } /* Hide scrollbar Chrome/Safari */
+        
+        .blog-card {
+            min-width: 100%; /* Makes each blog take up the full banner width */
+            scroll-snap-align: start;
+        }
+
+        .blog-date { font-size: 0.85rem; color: var(--os-accent); font-weight: 600; margin-bottom: 8px; display: block; }
+        .hidden-content { display: none; }
+        
+        /* Slider Navigation Buttons */
+        .slider-btn {
+            background: var(--os-surface);
+            border: 1px solid var(--os-border);
+            color: var(--os-text-primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            flex-shrink: 0;
+            z-index: 10;
+            transition: background 0.2s;
+        }
+        .slider-btn:hover { background: var(--os-inset); }
+
+        /* --- Modal (OS Window Style) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--modal-overlay);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-window {
+            background: var(--os-surface);
+            border: 1px solid var(--os-border);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 700px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+            transform: translateY(20px) scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-window {
+            transform: translateY(0) scale(1);
+        }
+        .modal-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--os-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--os-inset);
+            border-radius: 12px 12px 0 0;
+        }
+        .modal-header h3 { margin: 0; font-size: 1.2rem; }
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--os-text-secondary);
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+        .modal-close:hover { color: var(--os-text-primary); }
+        .modal-body {
+            padding: 30px 24px;
+            overflow-y: auto;
+            color: var(--os-text-primary);
+        }
+        .modal-body p { margin-bottom: 15px; font-size: 1rem; color: var(--os-text-secondary); }
+        .modal-body h4 { margin: 20px 0 10px; color: var(--os-text-primary); }
+
+        /* --- Contact Form --- */
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+        .contact-info-block div { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; color: var(--os-text-secondary); }
+        .contact-info-block svg { color: var(--os-accent); }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--os-text-primary); font-size: 0.9rem;}
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--os-inset);
+            border: 1px solid var(--os-border);
+            border-radius: 8px;
+            color: var(--os-text-primary);
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        .form-control:focus { outline: none; border-color: var(--btn-bg); }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+
+        footer { text-align: center; padding: 40px 0; border-top: 1px solid var(--os-border); margin-top: 60px; color: var(--os-text-muted); font-size: 0.9rem;}
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .slider-btn { display: none; } /* Hide arrows on mobile, rely on swipe */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">Mithu Kumar Das</a>
+            <ul class="nav-links">
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+        <section id="home" class="hero">
+            <div>
+                <h1 style="color: var(--os-text-primary);">Multidisciplinary Professional <br>& Full-Stack Developer</h1>
+                <p><strong>Career Objective:</strong> To work with the top management of an organization, provide the potentials through hard work, efficiency, enthusiasm & assuming responsibilities emphasizing on strategic importance.</p>
+                <div style="display: flex; gap: 15px;">
+                    <a href="#contact" class="btn-primary">Get In Touch</a>
+                    <a href="#projects" style="padding: 10px 24px; color: var(--os-text-primary); text-decoration: none; font-weight: 500; border: 1px solid var(--os-border); border-radius: 8px;">View Projects</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="os-panel">
+                <h3>Assistant Officer <span style="font-weight: 400; color: var(--os-text-muted);">(2.9 yrs)</span></h3>
+                <span class="meta-text"><span class="accent-text">Rezaur Rahaman And Associate</span> • 07 May, 2023 - 31 Mar, 2026</span>
+                <ul>
+                    <li><strong>Banking & Financial Operations:</strong> Corporate/Employee Accounts, Salary Disbursement, RTGS, Int'l Remittances, Pay Orders, CRM Submissions, High-Volume Transactions, Voucher Preparation, Audits, Monthly/Annual Reporting.</li>
+                    <li><strong>Taxation & Regulatory Compliance:</strong> VAT/AIT, NBR Regulations, Mushak (9.1, Registers 6.1-6.3, 2.4-2.5, 4.3), Employee Income Tax Filing, Annual Tax Returns.</li>
+                    <li><strong>Import & Trade Finance:</strong> Proforma Invoice (PI) Issuance, L/C Opening & Amendment, Shipment Tracking, Payment Realization, Customs Clearance & Law Compliance.</li>
+                    <li><strong>HR, Admin & Licensing:</strong> Staffing Coordination, Bangladesh Labor Law (2006) Compliance, RJSC & BIDA Filings, Corporate Drafting, License Renewals.</li>
+                    <li><strong>Risk & Management Liaison:</strong> Emergency Response, Safety Protocols, Crisis Management, Strategic Execution, Senior Management Coordination.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2 class="section-title">Background & Expertise</h2>
+            
+            <div class="grid-2">
+                <div class="os-panel">
+                    <h3>Academic Education</h3>
+                    <div style="margin-top: 15px;">
+                        <h3 style="font-size: 1rem;">BSc in Computer Science Engineering</h3>
+                        <span class="meta-text">Southeast University • Enrolled (Running, expected 2027)</span>
+                        
+                        <h3 style="font-size: 1rem; margin-top: 15px;">Diploma in Computer Science</h3>
+                        <span class="meta-text">Vocational Teachers Training Institute (VTTI), Bogura • CGPA: 3.36 (2021)</span>
+                        
+                        <h3 style="font-size: 1rem; margin-top: 15px;">SSC (Science)</h3>
+                        <span class="meta-text">Atmul B.L High School • GPA: 4.59 (2017)</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+                    <div class="os-panel" style="margin-bottom: 0;">
+                        <h3>Core Skills</h3>
+                        <div class="tag-container">
+                            <span class="tag">Microsoft Office</span>
+                            <span class="tag">UI/UX Design</span>
+                            <span class="tag">Django Web Framework</span>
+                            <span class="tag">VAT and Tax</span>
+                            <span class="tag">Export Import Through LC</span>
+                            <span class="tag">Linux</span>
+                            <span class="tag">Management</span>
+                            <span class="tag">Ubuntu & Nginx</span>
+                        </div>
+                    </div>
+                    
+                    <div class="os-panel" style="margin-bottom: 0; flex-grow: 1;">
+                        <h3>Certifications</h3>
+                        <ul>
+                            <li>Networking (CCNA)</li>
+                            <li>Responsive Web Design</li>
+                            <li>Diploma in Development</li>
+                            <li>Complete WordPress Website Course</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">Technical Projects</h2>
+            <div class="grid-3">
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=400&q=80" alt="TaxMate Dashboard" class="project-img">
+                    <h3>
+                        <svg width="20" height="20" fill="none" stroke="var(--os-accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                        TaxMate
+                    </h3>
+                    <p>A practice microservice architecture built to calculate and process official Bangladeshi income tax slabs efficiently.</p>
+                    <div class="tag-container">
+                        <span class="tag">Django</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Docker</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&q=80" alt="Book Reading App" class="project-img">
+                    <h3>
+                        <svg width="20" height="20" fill="none" stroke="var(--os-accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                        Bro Read The Book
+                    </h3>
+                    <p>A web application dedicated to tracking reading progress, managing personal libraries, and sharing literature reviews.</p>
+                    <div class="tag-container">
+                        <span class="tag">Frontend</span>
+                        <span class="tag">Database</span>
+                        <span class="tag">UI/UX</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&q=80" alt="Social Media App" class="project-img">
+                    <h3>
+                        <svg width="20" height="20" fill="none" stroke="var(--os-accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        Social Media Platform
+                    </h3>
+                    <p>A full-stack social networking application featuring real-time messaging, user authentication, and dynamic content feeds.</p>
+                    <div class="tag-container">
+                        <span class="tag">Full-Stack</span>
+                        <span class="tag">WebSockets</span>
+                        <span class="tag">REST API</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&q=80" alt="E-Commerce Interface" class="project-img">
+                    <h3>
+                        <svg width="20" height="20" fill="none" stroke="var(--os-accent)" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        E-Commerce Platform
+                    </h3>
+                    <p>A scalable digital storefront featuring secure checkout operations, inventory management, and cart functionality.</p>
+                    <div class="tag-container">
+                        <span class="tag">E-commerce</span>
+                        <span class="tag">Payment Gateway</span>
+                        <span class="tag">Admin Panel</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="blog">
+            <h2 class="section-title">Articles & Insights</h2>
+            
+            <div class="blog-slider-wrapper">
+                <button class="slider-btn" onclick="scrollBlog(-1)">&#10094;</button>
+                
+                <div class="blog-slider" id="blogContainer">
+                    
+                    <div class="card blog-card">
+                        <span class="blog-date">March 15, 2026</span>
+                        <h3 class="blog-title">Building TaxMate: Microservices with Django & Docker</h3>
+                        <p>A deep dive into architecting a scalable practice microservice for calculating Bangladeshi income tax slabs securely.</p>
+                        
+                        <div class="hidden-content">
+                            <p>When I set out to build <strong>TaxMate</strong>, the goal was twofold: to solidify my backend engineering skills and to solve a real-world mathematical problem I encounter daily as a Financial Officer—calculating Bangladeshi income tax slabs accurately.</p>
+                            <h4>The Architecture</h4>
+                            <p>I chose the <strong>Django framework</strong> due to its robust ORM and security features out of the box. Because tax calculations require strict data integrity, I paired it with a <strong>PostgreSQL</strong> database. This ensured that every calculation and user profile was stored securely and efficiently.</p>
+                            <h4>Containerization</h4>
+                            <p>To make deployment seamless and mimic modern industry standards, I utilized <strong>Docker</strong>. Containerizing the Django backend alongside the PostgreSQL database allowed me to develop on my local Ubuntu environment with the guarantee that the application would behave exactly the same way in production. This project drastically improved my understanding of system administration and microservice architectures.</p>
+                        </div>
+                        
+                        <button class="btn-primary" style="margin-top: auto; align-self: flex-start; font-size: 0.85rem; padding: 6px 16px;" onclick="openModal(this)">Read More</button>
+                    </div>
+
+                    <div class="card blog-card">
+                        <span class="blog-date">February 28, 2026</span>
+                        <h3 class="blog-title">Mastering Mushak & VAT Compliance in Trade Finance</h3>
+                        <p>Navigating NBR regulations can be complex. Here is how to streamline forms 9.1 and 6.3 in industrial operations.</p>
+                        
+                        <div class="hidden-content">
+                            <p>In the industrial manufacturing sector, particularly within operations like Tong Rui Da Industry Ltd and Cowin Plastic Co. Ltd, maintaining strict regulatory compliance is not just about avoiding penalties—it is about operational efficiency.</p>
+                            <h4>The Complexity of NBR Regulations</h4>
+                            <p>The National Board of Revenue (NBR) in Bangladesh mandates strict documentation. The backbone of our VAT compliance lies in the meticulous maintenance of the <strong>Mushak registers</strong>. Forms 6.1, 6.2, and 6.3 are critical for tracking purchases, sales, and point-of-sale invoicing respectively.</p>
+                            <h4>Streamlining the Process</h4>
+                            <p>Through careful management, I implemented a system to align these registers directly with our corporate income tax filings. By ensuring that every outward remittance and Letter of Credit (LC) opening—specifically dealing with MT700 formats—is cross-referenced with our Mushak 9.1 returns, we achieved a transparent, audit-ready financial ecosystem.</p>
+                        </div>
+
+                        <button class="btn-primary" style="margin-top: auto; align-self: flex-start; font-size: 0.85rem; padding: 6px 16px;" onclick="openModal(this)">Read More</button>
+                    </div>
+
+                    <div class="card blog-card">
+                        <span class="blog-date">January 10, 2026</span>
+                        <h3 class="blog-title">Advanced Prompt Engineering for AI Workflows</h3>
+                        <p>Exploring techniques to design complex, reusable prompts for language models to accelerate daily operations.</p>
+                        
+                        <div class="hidden-content">
+                            <p>Artificial Intelligence is no longer just a buzzword; it is a fundamental tool for modern software development and administrative efficiency. Over the past year, I have focused heavily on <strong>Prompt Engineering</strong>.</p>
+                            <h4>Beyond Basic Chat</h4>
+                            <p>A well-engineered prompt acts like a micro-program. Instead of simply asking an AI a question, I have been designing complex, reusable prompt architectures. By setting explicit constraints, defining output formats (like strict JSON), and utilizing few-shot prompting techniques, I can force language models to act as highly specialized assistants.</p>
+                            <h4>Real-World Applications</h4>
+                            <p>I have successfully used these techniques to design frameworks for language learning applications and to automate repetitive administrative tasks. By combining these AI workflows with my traditional Ubuntu system administration tasks, I've managed to significantly cut down on boilerplate coding and operational overhead.</p>
+                        </div>
+
+                        <button class="btn-primary" style="margin-top: auto; align-self: flex-start; font-size: 0.85rem; padding: 6px 16px;" onclick="openModal(this)">Read More</button>
+                    </div>
+
+                </div>
+                
+                <button class="slider-btn" onclick="scrollBlog(1)">&#10095;</button>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="os-panel contact-wrapper">
+                
+                <div class="contact-info-block">
+                    <h3 style="margin-bottom: 20px; font-size: 1.2rem;">Let's Connect</h3>
+                    <p style="margin-bottom: 30px;">I am currently open to new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+                    
+                    <div>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <span>Mirbagh, Ramna, Dhaka 1217</span>
+                    </div>
+                    <div>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <span>01774402236</span>
+                    </div>
+                    <div>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <span>engr.mitthu@gmail.com</span>
+                    </div>
+                </div>
+
+                <div>
+                    <form action="https://formsubmit.co/engr.mitthu@gmail.com" method="POST">
+                        <input type="hidden" name="_subject" value="New message from your Portfolio!">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" class="form-control" placeholder="Job Opportunity" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" class="form-control" placeholder="Hello Mithu..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%; font-size: 1.05rem; padding: 14px;">Send Message</button>
+                    </form>
+                </div>
+                
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Mithu Kumar Das. Built with native system UI components.</p>
+        </div>
+    </footer>
+
+    <div id="blogModal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-window" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modalTitle">Article Title</h3>
+                <button class="modal-close" onclick="closeModal(event)">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Blog Banner Slider Script ---
+        function scrollBlog(direction) {
+            const container = document.getElementById('blogContainer');
+            // Calculate width of one full card + the gap
+            const scrollAmount = container.clientWidth; 
+            container.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
+        }
+
+        // --- Read More Modal Script ---
+        function openModal(btnElement) {
+            const card = btnElement.closest('.blog-card');
+            const title = card.querySelector('.blog-title').innerText;
+            const contentHTML = card.querySelector('.hidden-content').innerHTML;
+            
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalBody').innerHTML = contentHTML;
+            
+            document.getElementById('blogModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            document.getElementById('blogModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // --- Security Script to Deter Inspection ---
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        document.onkeydown = function(e) {
+            if (
+                e.keyCode === 123 || // F12
+                (e.ctrlKey && e.shiftKey && e.keyCode === 73) || // Ctrl+Shift+I
+                (e.metaKey && e.altKey && e.keyCode === 73) || // Cmd+Option+I
+                (e.ctrlKey && e.shiftKey && e.keyCode === 74) || // Ctrl+Shift+J
+                (e.metaKey && e.altKey && e.keyCode === 74) || // Cmd+Option+J
+                (e.ctrlKey && e.keyCode === 85) || // Ctrl+U
+                (e.metaKey && e.keyCode === 85) // Cmd+U
+            ) {
+                return false;
+            }
+        };
+    </script>
+
+</body>
+</html>
